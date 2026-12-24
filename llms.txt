@@ -1,0 +1,31 @@
+# @labolado/box2d-web
+
+> Standalone WebAssembly physics package combining Box2D v3.2, Flux2D (our native PBF fluid & multiphase particle library), and Continuum2D (SNH-XPBD continuum soft bodies). Zero Cocos Creator dependency. Works in modern browsers (Vite/Webpack/esbuild/ESM) and Node.js 20+.
+
+Current version: `1.6.4` (tag `v1.6.4`)
+Tarball SHA-256: `206b58054a9bf897c3c1e88033f224538bdcc37c57d8b6d068e49fbfb3e31204`
+WASM SHA-256: `6f468d609ef66189b71d4348f99f9afbfb31908dffd4bdc16fb22c649072be7d`
+JS glue SHA-256: `0140c74f883ab618de3152ff25dd9e06dcba9c14aed31a17a2763428a499884c`
+
+## Install
+- From GitHub Release tarball: `npm install https://github.com/laboladoapp/box2d-web/releases/download/v1.6.4/labolado-box2d-web-1.6.4.tgz`
+- Or install directly from this repository root / release assets.
+
+## Package Entrypoints
+- Main API: `dist/index.js` (`dist/index.d.ts`) — `createBox2DWorld`, `initBox2DWeb`, `FixedStepScheduler`
+- L2 API: `dist/l2.js` (`dist/l2.d.ts`) — `createCallbackApi`, `createCollisionApi`, `createDynamicTreeApi`, `createCharacterApi`, `createDeterminismApi`, `createQueryStatsApi`
+- Runtime pair (must come from the same build): `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm`
+- TypeScript declarations: `dist/types/`
+
+## Docs
+- [README.md](README.md): Quickstart for Vite/Webpack/esbuild, Node.js 20+, Flux2D fluid particles, Continuum2D soft bodies, and L2 APIs.
+- [docs/continuum2d-softbody.md](docs/continuum2d-softbody.md): SNH-XPBD soft-body parameters, restitution, welding (`weld`), regional growth & materials, contact events (`softBodyHit`), exact mesh ray/point/AABB queries, rigid-soft pins (`createPin`), segment cutting (`cutSegment`), and zero-copy `meshView()`.
+- [docs/water-rendering.md](docs/water-rendering.md): Flux2D `surfaceBuffers()` exact `[cosTheta, sinTheta, stretchRatio]` anisotropy & foam layout plus a zero-dependency WebGL2 screen-space fluid renderer.
+- [docs/releases/v1.6.4.md](docs/releases/v1.6.4.md): Release notes for v1.6.4.
+- [web-package-manifest.json](web-package-manifest.json) & [SHA256SUMS.txt](SHA256SUMS.txt): Verified build manifest and checksums.
+
+## Key Constraints
+- Core API units are SI: meters (m), seconds (s), m/s, radians (rad).
+- In browsers, either serve `cb2v2.wasm` over HTTP(S) with `application/wasm` MIME type, or pass preloaded `wasmBinary` (`Uint8Array` / `ArrayBuffer`) to `createBox2DWorld` / `initBox2DWeb` for zero-fetch offline or single-HTML bundles.
+- Copy `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm` verbatim to static assets (e.g. `public/runtime/`).
+- Always call `world.destroy()` when disposing a world.
