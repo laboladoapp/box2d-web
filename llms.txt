@@ -1,0 +1,31 @@
+# @labolado/box2d-web
+
+> Standalone WebAssembly physics package combining Box2D v3.2, Flux2D (our native PBF fluid & multiphase particle library), and Continuum2D (SNH-XPBD continuum soft bodies). Zero Cocos Creator dependency. Works in modern browsers (Vite/Webpack/esbuild/ESM) and Node.js 20+.
+
+Current version: `1.6.3` (tag `v1.6.3`)
+Tarball SHA-256: `8d9d2693b6d4785c938e17e4bd4917e22ffad70daac251718f67530082d53808`
+WASM SHA-256: `c32a62b57c3303205b632d66eb6d9ae4912ae0ef0d9bc527cd502cfbff5ce8d6`
+JS glue SHA-256: `35514d57e1d2f85682c820ce476b8c4605d7f2a85926cf2326068b7903e3d635`
+
+## Install
+- From GitHub Release tarball: `npm install https://github.com/laboladoapp/box2d-web/releases/download/v1.6.3/labolado-box2d-web-1.6.3.tgz`
+- Or install directly from this repository root / release assets.
+
+## Package Entrypoints
+- Main API: `dist/index.js` (`dist/index.d.ts`) — `createBox2DWorld`, `initBox2DWeb`, `FixedStepScheduler`
+- L2 API: `dist/l2.js` (`dist/l2.d.ts`) — `createCallbackApi`, `createCollisionApi`, `createDynamicTreeApi`, `createCharacterApi`, `createDeterminismApi`, `createQueryStatsApi`
+- Runtime pair (must come from the same build): `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm`
+- TypeScript declarations: `dist/types/`
+
+## Docs
+- [README.md](README.md): Quickstart for Vite/Webpack/esbuild, Node.js 20+, Flux2D fluid particles, Continuum2D soft bodies, and L2 APIs.
+- [docs/continuum2d-softbody.md](docs/continuum2d-softbody.md): SNH-XPBD soft-body parameters, material presets, rigid-soft pins (`createPin`), segment cutting (`cutSegment`), and zero-copy `meshView()`.
+- [docs/water-rendering.md](docs/water-rendering.md): Flux2D water rendering notes.
+- [docs/releases/v1.6.3.md](docs/releases/v1.6.3.md): Release notes for v1.6.3.
+- [web-package-manifest.json](web-package-manifest.json) & [SHA256SUMS.txt](SHA256SUMS.txt): Verified build manifest and checksums.
+
+## Key Constraints
+- Core API units are SI: meters (m), seconds (s), m/s, radians (rad).
+- In browsers, serve over HTTP(S) with `application/wasm` MIME type; `file://` is not supported.
+- Copy `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm` verbatim to static assets (e.g. `public/runtime/`).
+- Always call `world.destroy()` when disposing a world.

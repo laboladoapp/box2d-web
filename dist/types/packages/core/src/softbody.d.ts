@@ -1,0 +1,149 @@
+import { SOFTBODY_FEATURE, SOFTBODY_HANDLE_TYPE, SOFTBODY_OPCODE } from "../../../gen/softbody_wire.js";
+import type { L1Handle } from "../../../gen/l1-wire.js";
+import type * as L1 from "../../../gen/l1.js";
+import type { SoftbodyCutBatch, SoftbodyMeshBatch, SoftbodyMetrics, SoftbodyTriangleEnergyBatch } from "./backend-contract.js";
+import type { BodyImpl } from "./body.js";
+import { BaseObject } from "./cache.js";
+import type { Vec2 } from "./particle.js";
+import type { WorldImpl } from "./world.js";
+export declare const CONTINUUM_MAX_MATERIALS = 16;
+export declare const CONTINUUM_MAX_ACT_CHANNELS = 32;
+export declare const CONTINUUM_NO_CHANNEL = 255;
+export interface ContinuumMaterialDef {
+    youngsModulus?: number;
+    poissonRatio?: number;
+    yieldStrain?: number;
+    creepRate?: number;
+    recoveryRate?: number;
+    maxPlasticStrain?: number;
+}
+export interface ContinuumRegionFiberDef {
+    restMin: Vec2;
+    restMax: Vec2;
+    direction: Vec2;
+    stiffness: number;
+    maxContraction?: number;
+    motorChannel?: number;
+    passiveTensionOnly?: boolean;
+}
+export interface ContinuumChannelCpgDef {
+    frequencyHz: number;
+    phaseRad?: number;
+    amplitude?: number;
+    bias?: number;
+    minOutput?: number;
+    maxOutput?: number;
+    enabled?: boolean;
+}
+export interface ContinuumSoftBodyDef {
+    vertices: readonly Vec2[] | Float32Array;
+    triangles: readonly (readonly [number, number, number])[] | Uint32Array;
+    youngsModulus?: number;
+    poissonRatio?: number;
+    mu?: number;
+    lambda?: number;
+    /** Recommended >= 25 for 2D continuum stability under heavy rigid coupling, or ~0.5..2.0 for 1x MKS fluid buoyancy. */
+    density?: number;
+    rayleighDamping?: number;
+    velocityDamping?: number;
+    pressureStiffness?: number;
+    restAreaScale?: number;
+    friction?: number;
+    proxySpacing?: number;
+    positionOffset?: Vec2;
+    initialVelocity?: Vec2;
+    initialAngle?: number;
+    substeps?: number;
+    solverIterations?: number;
+    categoryBits?: bigint | number;
+    maskBits?: bigint | number;
+    groupIndex?: number;
+    tearStretchThreshold?: number;
+    tearConsecutiveSteps?: number;
+    adhesionStrength?: number;
+    userData?: unknown;
+}
+export interface ContinuumSoftBodyPinDef {
+    triangleIndex: number;
+    barycentric?: readonly [number, number, number];
+    target?: Vec2;
+    compliance?: number;
+    enabled?: boolean;
+    rigidBody?: BodyImpl;
+    localAnchor?: Vec2;
+    collideConnected?: boolean;
+    enableRotation?: boolean;
+    angularCompliance?: number;
+    referenceAngle?: number;
+    userData?: unknown;
+}
+export interface ContinuumSoftBodyCutResult {
+    createdSplits: number;
+    childBodies: ContinuumSoftBodyImpl[];
+    migratedPins: ContinuumSoftBodyPinImpl[];
+    detachedPins: ContinuumSoftBodyPinImpl[];
+}
+export interface ContinuumSoftBodyWorld extends L1.World {
+    hasContinuumSoftBodySupport(): boolean;
+    createContinuumSoftBody(def: ContinuumSoftBodyDef): ContinuumSoftBodyImpl;
+    setContinuumMaterialDef(materialId: number, def: ContinuumMaterialDef): void;
+    setContinuumChannelActivation(channel: number, activation: number, maxSlewRate?: number): void;
+    setContinuumChannelCpg(channel: number, def: ContinuumChannelCpgDef): void;
+}
+export declare function encodeContinuumCreatePayload(def: ContinuumSoftBodyDef): {
+    payload: Uint8Array;
+    vertexCount: number;
+    triangleCount: number;
+};
+export declare function encodeContinuumCreateRecord(handle: L1Handle, def: ContinuumSoftBodyDef): {
+    bytes: Uint8Array;
+    vertexCount: number;
+    triangleCount: number;
+};
+export declare function encodeContinuumMaterialDefRecord(handle: L1Handle, materialId: number, def: ContinuumMaterialDef): Uint8Array;
+export declare function encodeContinuumChannelActivationRecord(handle: L1Handle, channel: number, activation: number, maxSlewRate?: number): Uint8Array;
+export declare function encodeContinuumChannelCpgRecord(handle: L1Handle, channel: number, def: ContinuumChannelCpgDef): Uint8Array;
+export declare class ContinuumSoftBodyImpl extends BaseObject {
+    readonly userData: unknown;
+    private readonly handleArr;
+    private readonly pins;
+    private pendingCreate;
+    private _initialVertexCount;
+    private _initialTriangleCount;
+    constructor(world: WorldImpl, handle: L1Handle, vertexCount: number, triangleCount: number, userData?: unknown);
+    get initialVertexCount(): number;
+    get initialTriangleCount(): number;
+    createPin(def: ContinuumSoftBodyPinDef): ContinuumSoftBodyPinImpl;
+    addExcludedRigidBody(body: BodyImpl): void;
+    removeExcludedRigidBody(body: BodyImpl): void;
+    setNoCollide(other: ContinuumSoftBodyImpl, noCollide?: boolean): void;
+    wake(): void;
+    applyAnchorImpulse(triangleIndex: number, barycentric: readonly [number, number, number], impulse: Vec2): void;
+    setVertexInvMass(vertexIndex: number, invMass: number): void;
+    setMaterial(materialId: number): void;
+    resetPlasticity(): void;
+    setRegionFibers(def: ContinuumRegionFiberDef): void;
+    _applyCutBatch(batch: SoftbodyCutBatch): ContinuumSoftBodyCutResult;
+    cutSegment(a: Vec2, b: Vec2): ContinuumSoftBodyCutResult;
+    meshView(): SoftbodyMeshBatch;
+    meshSnapshot(): SoftbodyMeshBatch;
+    triangles(): Uint32Array;
+    metrics(): SoftbodyMetrics;
+    triangleEnergy(): SoftbodyTriangleEnergyBatch;
+    _commandsCommitted(): void;
+    _forgetPin(pin: ContinuumSoftBodyPinImpl): void;
+    _restorePin(pin: ContinuumSoftBodyPinImpl): void;
+    destroy(): void;
+    invalidate(): void;
+}
+export declare class ContinuumSoftBodyPinImpl extends BaseObject {
+    readonly userData: unknown;
+    private _softBody;
+    constructor(world: WorldImpl, handle: L1Handle, softBody: ContinuumSoftBodyImpl, userData?: unknown);
+    get softBody(): ContinuumSoftBodyImpl;
+    _setSoftBody(softBody: ContinuumSoftBodyImpl): void;
+    setTarget(target: Vec2, enabled?: boolean): void;
+    destroy(): void;
+    invalidate(): void;
+}
+export { SOFTBODY_FEATURE, SOFTBODY_HANDLE_TYPE, SOFTBODY_OPCODE };

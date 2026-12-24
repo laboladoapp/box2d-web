@@ -1,0 +1,33 @@
+{
+  "name": "@labolado/box2d-web",
+  "version": "1.6.3",
+  "description": "Standalone Box2D v3.2 + Flux2D + Continuum2D WebAssembly physics SDK for Web and Node.js (no Cocos dependency)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./l2": {
+      "types": "./dist/l2.d.ts",
+      "import": "./dist/l2.js",
+      "default": "./dist/l2.js"
+    },
+    "./runtime/cb2v2.js": "./dist/runtime/cb2v2.js",
+    "./runtime/cb2v2.wasm": "./dist/runtime/cb2v2.wasm"
+  },
+  "files": [
+    "dist/**",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
+    "licenses/**"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
