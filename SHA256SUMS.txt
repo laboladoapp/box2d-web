@@ -1,0 +1,2 @@
+d5df0f3e7f5119d545420903f7c12ea17d6fc22f182d10333350d4929afe4fa7  labolado-box2d-web-1.7.2.tgz
+3a8a02a5518cb454b225e858ac1efbcf5848764e99abc1b23a9772a5eaacdb19  web-package-manifest.json
