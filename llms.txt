@@ -1,0 +1,36 @@
+# @labolado/box2d-web
+
+> Standalone WebAssembly physics package combining Box2D v3.2, Flux2D (our native PBF fluid & multiphase particle library), and Continuum2D (SNH-XPBD continuum soft bodies). Zero Cocos Creator dependency. Works in modern browsers (Vite/Webpack/esbuild/ESM) and Node.js 20+.
+
+Current version: `1.7.0` (tag `v1.7.0`)
+Tarball SHA-256: `c751eefd3f05edf46568f865fa3264700d72cc83f049ff3871d8144b01208c2a`
+WASM SHA-256: `6ab103bbc830b6badb6bb221159aed1bc330eec452b93095abad166eac465280`
+JS glue SHA-256: `c63d10e6dd1b085472501b1e4ab10da009c42cc82c5d9237f98c8b0b4d1ac87e`
+
+## Install
+- From GitHub Release tarball: `npm install https://github.com/laboladoapp/box2d-web/releases/download/v1.7.0/labolado-box2d-web-1.7.0.tgz`
+- Or install directly from this repository root / release assets.
+
+## Package Entrypoints
+- Main API: `dist/index.js` (`dist/index.d.ts`) — `createBox2DWorld`, `initBox2DWeb`, `FixedStepScheduler`, `world.onPreSolve`, `world.on("postSolve", ...)`, `world.createPulleyJoint`, `world.createRopeJoint`, `body.addPolygonColliders`, `body.getMassData`, `body.isTouching`, `decomposePolygon`
+- L2 API: `dist/l2.js` (`dist/l2.d.ts`) — `createCallbackApi`, `createCollisionApi`, `createDynamicTreeApi`, `createCharacterApi`, `createDeterminismApi`, `createQueryStatsApi`
+- Runtime pair (must come from the same build): `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm`
+- TypeScript declarations: `dist/types/`
+
+## Docs
+- [README.md](README.md): Quickstart for Vite/Webpack/esbuild, Node.js 20+, Flux2D fluid particles, Continuum2D soft bodies, and L2 APIs.
+- [docs/continuum2d-softbody.md](docs/continuum2d-softbody.md): SNH-XPBD soft-body parameters, restitution, welding (`weld`), regional growth & materials, contact events (`softBodyHit`), exact mesh ray/point/AABB queries, rigid-soft pins (`createPin`), segment cutting (`cutSegment`), and zero-copy `meshView()`.
+- [docs/water-rendering.md](docs/water-rendering.md): Flux2D `surfaceBuffers()` exact `[cosTheta, sinTheta, stretchRatio]` anisotropy & foam layout plus a zero-dependency WebGL2 screen-space fluid renderer.
+- [docs/releases/v1.7.0.md](docs/releases/v1.7.0.md): Release notes for v1.7.0.
+- [web-package-manifest.json](web-package-manifest.json) & [SHA256SUMS.txt](SHA256SUMS.txt): Verified build manifest and checksums.
+
+## Release Highlights
+- **v1.7.0**: Fluid stays fast with hundreds of bodies in it, `PARTICLE_FLAGS`, `system.updateParticles`, `floatRestingBodies`, `collider.applyBuoyancy`, joint zero pose options, full-frame `totalNormalImpulse` & `postSolve`, `world.onPreSolve`, synchronous pre-step mass, native `PulleyJoint` / `RopeJoint` / `>8`-vertex `addPolygonColliders`, and Box2D upstream `1b7aa84`.
+- **v1.6.4**: Offline `wasmBinary`, `GearJoint`, Continuum2D restitution/weld/mesh queries, and Flux2D `frictionAngle`/`cohesion`.
+- **v1.6.3**: Flux2D `43710a6` solver stability hardening, raycast-guided jet core & isolated spray controls, and synced particle defaults.
+
+## Key Constraints
+- Core API units are SI: meters (m), seconds (s), m/s, radians (rad).
+- In browsers, either serve `cb2v2.wasm` over HTTP(S) with `application/wasm` MIME type, or pass preloaded `wasmBinary` (`Uint8Array` / `ArrayBuffer`) to `createBox2DWorld` / `initBox2DWeb` for zero-fetch offline or single-HTML bundles.
+- Copy `dist/runtime/cb2v2.js` and `dist/runtime/cb2v2.wasm` verbatim to static assets (e.g. `public/runtime/`).
+- Always call `world.destroy()` when disposing a world.

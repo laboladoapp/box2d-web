@@ -1,0 +1,121 @@
+THIRD-PARTY NOTICES
+
+Project-owned source code is licensed under the root LICENSE. That license does
+not replace the terms of third-party components listed below.
+
+UPSTREAM SOURCE BASELINES
+
+- Box2D: https://github.com/erincatto/box2d, official stable Box2D v3.2.0
+  release commit 178495ba35695aefe9c321e569d2277f06db3b90, MIT.
+  Exact upstream license text: licenses/BOX2D-MIT.txt.
+- Cocos Engine: official v3.8.8 LICENSE.md, MIT. This identifies the Cocos
+  engine version used by the Creator project; it does not clear every asset in
+  every export. Exact upstream license text: licenses/COCOS-ENGINE-MIT.txt.
+- Cocos Engine v3.8.8 runtime license inventory: 35 non-Editor license texts
+  (34 from the official engine's `licenses/` directory plus its root
+  `LICENSE.md`) are preserved under `licenses/cocos-engine-3.8.8/`. Each file is
+  pinned by SHA-256 and fixed v3.8.8 raw-source URL in
+  `licenses/cocos-engine-3.8.8/manifest.json`; the local Creator 3.8.8 files
+  were byte-compared. This is a conservative notice set, not a claim that each
+  listed library is linked into every platform artifact.
+- Android NDK r28c revision 28.2.13676358: the official NDK package root
+  `NOTICE` and `NOTICE.toolchain` are preserved byte-for-byte as
+  `licenses/android-ndk-r28c/NOTICE.txt` and
+  `licenses/android-ndk-r28c/NOTICE-toolchain.txt`. The official package URL,
+  file SHA-256 values, and installed package revision are recorded in
+  `licenses/android-ndk-r28c/manifest.json`. For the reviewed Android build,
+  the C++ runtime uses static linking; these notices are included as a
+  conservative NDK source/runtime notice set. They do not claim that every NDK
+  tool or library is linked into the APK.
+
+BUILD AND TEST DEPENDENCIES
+
+The npm entries below are the complete external node_modules package set in
+package-lock.json, including optional platform packages. Version and SPDX license
+expression are copied from that lock metadata. These are build/test dependencies;
+they are not a statement that every Web export component is MIT-only.
+
+- `@emnapi/runtime` 1.11.3 — MIT
+- `@esbuild/aix-ppc64` 0.25.4 — MIT
+- `@esbuild/android-arm` 0.25.4 — MIT
+- `@esbuild/android-arm64` 0.25.4 — MIT
+- `@esbuild/android-x64` 0.25.4 — MIT
+- `@esbuild/darwin-arm64` 0.25.4 — MIT
+- `@esbuild/darwin-x64` 0.25.4 — MIT
+- `@esbuild/freebsd-arm64` 0.25.4 — MIT
+- `@esbuild/freebsd-x64` 0.25.4 — MIT
+- `@esbuild/linux-arm` 0.25.4 — MIT
+- `@esbuild/linux-arm64` 0.25.4 — MIT
+- `@esbuild/linux-ia32` 0.25.4 — MIT
+- `@esbuild/linux-loong64` 0.25.4 — MIT
+- `@esbuild/linux-mips64el` 0.25.4 — MIT
+- `@esbuild/linux-ppc64` 0.25.4 — MIT
+- `@esbuild/linux-riscv64` 0.25.4 — MIT
+- `@esbuild/linux-s390x` 0.25.4 — MIT
+- `@esbuild/linux-x64` 0.25.4 — MIT
+- `@esbuild/netbsd-arm64` 0.25.4 — MIT
+- `@esbuild/netbsd-x64` 0.25.4 — MIT
+- `@esbuild/openbsd-arm64` 0.25.4 — MIT
+- `@esbuild/openbsd-x64` 0.25.4 — MIT
+- `@esbuild/sunos-x64` 0.25.4 — MIT
+- `@esbuild/win32-arm64` 0.25.4 — MIT
+- `@esbuild/win32-ia32` 0.25.4 — MIT
+- `@esbuild/win32-x64` 0.25.4 — MIT
+- `@img/sharp-darwin-arm64` 0.34.3 — Apache-2.0
+- `@img/sharp-darwin-x64` 0.34.3 — Apache-2.0
+- `@img/sharp-libvips-darwin-arm64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-darwin-x64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linux-arm` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linux-arm64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linux-ppc64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linux-s390x` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linux-x64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linuxmusl-arm64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-libvips-linuxmusl-x64` 1.2.0 — LGPL-3.0-or-later
+- `@img/sharp-linux-arm` 0.34.3 — Apache-2.0
+- `@img/sharp-linux-arm64` 0.34.3 — Apache-2.0
+- `@img/sharp-linux-ppc64` 0.34.3 — Apache-2.0
+- `@img/sharp-linux-s390x` 0.34.3 — Apache-2.0
+- `@img/sharp-linux-x64` 0.34.3 — Apache-2.0
+- `@img/sharp-linuxmusl-arm64` 0.34.3 — Apache-2.0
+- `@img/sharp-linuxmusl-x64` 0.34.3 — Apache-2.0
+- `@img/sharp-wasm32` 0.34.3 — Apache-2.0 AND LGPL-3.0-or-later AND MIT
+- `@img/sharp-win32-arm64` 0.34.3 — Apache-2.0 AND LGPL-3.0-or-later
+- `@img/sharp-win32-ia32` 0.34.3 — Apache-2.0 AND LGPL-3.0-or-later
+- `@img/sharp-win32-x64` 0.34.3 — Apache-2.0 AND LGPL-3.0-or-later
+- `color` 4.2.3 — MIT
+- `color-convert` 2.0.1 — MIT
+- `color-name` 1.1.4 — MIT
+- `color-string` 1.9.1 — MIT
+- `detect-libc` 2.1.2 — Apache-2.0
+- `esbuild` 0.25.4 — MIT
+- `fsevents` 2.3.2 — MIT
+- `is-arrayish` 0.3.4 — MIT
+- `marked` 18.1.1 — MIT
+- `playwright` 1.59.1 — Apache-2.0
+- `playwright-core` 1.59.1 — Apache-2.0
+- `semver` 7.8.5 — ISC
+- `sharp` 0.34.3 — Apache-2.0
+- `simple-swizzle` 0.2.4 — MIT
+- `tslib` 2.8.1 — 0BSD
+- `typescript` 5.9.3 — Apache-2.0
+
+Python build dependency:
+
+- `cmake` 3.29.5 wheel. The installed wheel's exact `cmake-3.29.5.dist-info/METADATA`
+  reports `License: Apache 2.0`. The bundled executable also includes
+  `cmake/data/doc/cmake/Copyright.txt`, which contains CMake's 3-clause BSD
+  notice; both source notices are preserved at `licenses/CMAKE-BSD-3-Clause.txt`
+  and `licenses/APACHE-2.0.txt`. The wheel contains an LGPLv3 license resource at
+  `cmake/data/share/cmake-3.29/Licenses/LGPLv3.txt`, preserved as
+  `licenses/CMAKE-LGPLv3-resource.txt`. Those metadata/resource statements are
+  recorded separately and do not imply that all bundled third-party libraries
+  have been inventoried as runtime payloads.
+
+SCOPE LIMITATION
+
+Spine and Bullet content or native code present in current Cocos exports has not
+been fully classified or removed. This notice is not a finding that every
+produced application artifact is MIT-only or otherwise fully cleared for
+redistribution. Review and trim the exported feature set before making that
+claim. The root LICENSE applies only to project-owned code.

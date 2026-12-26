@@ -1,0 +1,14 @@
+{
+  "schema": "box2d.web-package/v1",
+  "name": "@labolado/box2d-web",
+  "version": "1.7.0",
+  "packageDir": "/home/runner/work/cocos-box2d-v3/cocos-box2d-v3/.build/web-package/package",
+  "tarball": "/home/runner/work/cocos-box2d-v3/cocos-box2d-v3/.build/web-package/labolado-box2d-web-1.7.0.tgz",
+  "tarballSha256": "c751eefd3f05edf46568f865fa3264700d72cc83f049ff3871d8144b01208c2a",
+  "tarballBytes": 511287,
+  "runtime": {
+    "cb2v2JsSha256": "c63d10e6dd1b085472501b1e4ab10da009c42cc82c5d9237f98c8b0b4d1ac87e",
+    "cb2v2WasmSha256": "6ab103bbc830b6badb6bb221159aed1bc330eec452b93095abad166eac465280",
+    "cb2v2WasmBytes": 1015678
+  }
+}
