@@ -1,0 +1,2 @@
+7f26e8fd76ce4e2e0656984738f724282c26d2f11156356c73cad97b770337e1  labolado-box2d-web-1.7.6.tgz
+6c7b66e49e9361de1135c4eede60f7e0fd69a51e96b5e60af123884f979ccbab  web-package-manifest.json
