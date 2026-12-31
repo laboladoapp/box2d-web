@@ -1,0 +1,14 @@
+{
+  "schema": "box2d.web-package/v1",
+  "name": "@labolado/box2d-web",
+  "version": "1.7.8",
+  "packageDir": "/Users/yee/data/dev/app/tools/ai/labo/apps/box2d-v3.2/.build/web-package/package",
+  "tarball": "/Users/yee/data/dev/app/tools/ai/labo/apps/box2d-v3.2/.build/web-package/labolado-box2d-web-1.7.8.tgz",
+  "tarballSha256": "32e342ddc27c7b3f8d9b22db6f15d9adfe65b37ee6cfe1d139abd9b89425897a",
+  "tarballBytes": 543765,
+  "runtime": {
+    "cb2v2JsSha256": "a316a50f2bf78ed0acd6ef85ff5dc833d86e331b25c377c23c370177228e9aac",
+    "cb2v2WasmSha256": "b3b2f0d5faa766063b069c5b70c8254cbaf088ad84f48a162bf6fc503eeb0b48",
+    "cb2v2WasmBytes": 1039218
+  }
+}
